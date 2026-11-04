@@ -139,6 +139,15 @@ strings video.mp4 | grep -iE "spherical|sv3d|equirect"
 For a plain YouTube video, paste the id from the watch URL (`youtube.com/watch?v=THIS_PART`). A site
 with none of these fields shows the placeholder.
 
+**Moving the clips off this repository.** Git keeps every version of a binary forever, so the videos
+only ever add weight, and GitHub Pages serves them against a 100&nbsp;GB/month bandwidth limit — a
+few thousand plays. `js/panorama.js` has a `BASE` constant for that day: set it to a bucket
+(`'https://media.reefresponse.org/'`, trailing slash included) and the same `pano` filenames in
+`sites.js` resolve there instead, with absolute URLs still honoured as-is. The player already sends
+`crossorigin="anonymous"`, because a video painted into WebGL from another origin renders black
+unless that host returns `Access-Control-Allow-Origin` — set the bucket's CORS policy to allow
+`https://reefresponse.org` before flipping `BASE`, and bump the `?v=` on the script tags.
+
 ### Search, answer engines and sharing
 
 The site is live at **reefresponse.org**, served by GitHub Pages from this repository. Absolute

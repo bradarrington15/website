@@ -7,10 +7,23 @@
    Usage:  REEF_PANORAMA.mount(containerElement, 'media/clip-360.mp4');
 
    three.js is only fetched the first time a panorama is opened, so pages that
-   never show one carry none of the weight. */
+   never show one carry none of the weight.
+
+   BASE is where the clips live. Empty means this repository, served by GitHub
+   Pages alongside the page. Point it at a bucket (ending in a slash, e.g.
+   'https://media.reefresponse.org/') to serve the video from object storage
+   instead; sites.js keeps naming files the same way either side of that move.
+   The videos are drawn into WebGL, so a cross-origin host MUST send
+   Access-Control-Allow-Origin or the sphere renders black. crossOrigin below is
+   the other half of that handshake, and is harmless while BASE is empty. */
 var REEF_PANORAMA = (function () {
   var THREE_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  var BASE = '';
   var loading = null;
+
+  function url(src) {
+    return /^https?:\/\//.test(src) ? src : BASE + src;
+  }
 
   function loadThree() {
     if (window.THREE) return Promise.resolve();
@@ -28,7 +41,8 @@ var REEF_PANORAMA = (function () {
   function mount(box, src) {
     box.classList.add('pano');
     box.innerHTML =
-      '<video class="pano__video" playsinline preload="metadata" src="' + src + '"></video>' +
+      '<video class="pano__video" playsinline preload="metadata" crossorigin="anonymous" ' +
+        'src="' + url(src) + '"></video>' +
       '<canvas class="pano__canvas"></canvas>' +
       '<button type="button" class="pano__play" aria-label="Play the 360&deg; video">' +
         '<span class="pano__play-icon" aria-hidden="true"></span></button>' +
