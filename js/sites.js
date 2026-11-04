@@ -154,7 +154,8 @@ var REEF_SITES = [
     "lng": -64.80386,
     "region": "East End Cays",
     "type": "water",
-    "spawning": false
+    "spawning": false,
+    "pano": "media/lovango-360.mp4"
   },
   {
     "name": "Henry's Reef",

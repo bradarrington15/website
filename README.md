@@ -126,6 +126,16 @@ avconvert --source original-360.mp4 --output media/site-360.mp4 \
 the spherical metadata, which does not matter here — our player is told the footage is
 equirectangular.
 
+Better still, export it right and skip the re-encode. In Insta360 Studio: **Export as 360 Video**,
+3840x1920, **H.264** (H.265 does not play in Chrome or Firefox), bitrate **16&nbsp;Mbps**. Size in
+MB is roughly `Mbps x seconds / 8`, so 30 seconds lands near 56&nbsp;MB.
+`media/lovango-360.mp4` came out that way and kept its spherical metadata, so the same file can also
+be uploaded to YouTube or Facebook. To check any clip:
+
+```bash
+strings video.mp4 | grep -iE "spherical|sv3d|equirect"
+```
+
 For a plain YouTube video, paste the id from the watch URL (`youtube.com/watch?v=THIS_PART`). A site
 with none of these fields shows the placeholder.
 
