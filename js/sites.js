@@ -163,7 +163,8 @@ var REEF_SITES = [
     "lng": -64.80308,
     "region": "East End Cays",
     "type": "primary",
-    "spawning": false
+    "spawning": false,
+    "pano": "media/henrys-reef-360.mp4"
   },
   {
     "name": "Murder Rock",
